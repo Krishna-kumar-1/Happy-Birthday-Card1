@@ -1,92 +1,60 @@
-# Happy Birthday Card
+# Happy Birthday Card 🎂
 
-A Customizable Web-based birthday card to wish your friends and family in a unique way.
+A customizable, animated web birthday card — balloons, photos, a scroll-through message, and a celebration at the end. Send someone a link instead of a plain "happy birthday" text.
 
-Check out the Previews -
+> **Credit:** This project is based on [AnshumanMahato/Happy-Birthday-Card](https://github.com/AnshumanMahato/Happy-Birthday-Card) (ISC licence). This copy is my customized deployment of that template; all credit for the original card design and code goes to the upstream author.
 
-- [Without Scroll Message](https://happy-birthday-card.vercel.app/)
-- [With Scroll Message](https://hbd-card.netlify.app/)
+## What it does
 
-If you liked it, please consider giving it star a 🤩⭐. You can also support me by sponsoring.
+- An animated birthday-card page personalized with the receiver's name and photo
+- Optional nickname, custom birthday message, and a scrolling message section
+- Optional "open date" — set the card to go live on a specific date (DD-MM-YYYY)
+- Fully customizable through environment variables, no code edits needed for the basics
 
----
+## Customization
 
-## How to setup
+The card is configured with environment variables (see [`example.env`](example.env) and [`docs/variables.md`](docs/variables.md)):
 
-Here are the methods to set it up for yourself.
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `NAME` | Yes | Name of the receiver |
+| `PIC` | Yes | URL of the receiver's photo (remote builds) |
+| `NICKNAME` | No | Nickname shown in the card |
+| `HBD_MSG` | No | The birthday message text |
+| `SCROLL_MSG` | No | The scrolling message |
+| `OPEN_DATE` | No | Date the card goes live (DD-MM-YYYY) |
 
-### Remote Deployment
+Deeper tweaks (colours, timing, content) are documented in [`docs/customizations.md`](docs/customizations.md).
 
-- Vercel Deploy
+## Deploy your own
 
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAnshumanMahato%2FHappy-Birthday-Card&env=NAME,PIC&envDescription=NAME%20-%3E%20Name%20of%20the%20Receiver%20%7C%20PIC%20-%3E%20web%20url%20of%20a%20picture%20of%20the%20receiver&envLink=https%3A%2F%2Fgithub.com%2FAnshumanMahato%2FHappy-Birthday-Card%2Fblob%2Fmain%2Fdocs%2Fvariables.md&project-name=happy-birthday-card&repo-name=happy-birthday-card&demo-title=Happy%20Birthday%20Card&demo-description=This%20is%20a%20web%20based%20interactive%20birthday%20card.&demo-url=https%3A%2F%2Fhappy-birthday-card.vercel.app%2F&demo-image=https%3A%2F%2Ftelegra.ph%2Ffile%2Fac886529ccc3843552f81.png)
+### Remote (Vercel / Netlify)
 
-- Netlify Deploy
+Deploy this repository to Vercel or Netlify and set the environment variables above in the hosting dashboard (`netlify.toml` is included for Netlify). `NAME` and `PIC` are mandatory for remote builds.
 
-   [![Deploy with NEtlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/AnshumanMahato/Happy-Birthday-Card)
+### Local build
 
-Remote deployment will require you to specify some mandatory environmental variables,
-
-- NAME: Name of the receiver.
-- PIC: Url of the pic to be loaded in the card. If don't have the image hosted somewhere, you may publish a [telegra.ph article](https://telegra.ph) with your image and copy the image address from there.
-
-To know more about the environment variables, check [References](#references).
-
-### For Local Building
-
-1. Clone the repository
-
-```sh
-git clone https://github.com/AnshumanMahato/Happy-Birthday-Card
-
-```
-
-2. Install dependencies
-
-```sh
+```bash
+git clone https://github.com/Krishna-kumar-1/Happy-Birthday-Card1
+cd Happy-Birthday-Card1
 npm install
-
 ```
 
-3. Add a pic of the receiver, in the `./local` directory. Ensure that the image is of a 1:1 ratio or it might get cropped and squished.
+1. Add a 1:1 photo of the receiver to the `./local` directory.
+2. Create a `.env` file in the project root with your variables (start from `example.env`).
+3. Build and preview:
 
-4. Create a `.env` file in the root directory, and add the following lines.
-
-```env
- NAME='Name of the Receiever'
- PIC='name-of-image.extension'
-
+```bash
+npm run build   # production build into dist/
+npm run watch   # dev build with file watching
 ```
 
-5. Execute the following commands in order.
+## Tech used
 
-```sh
- npm run init-index-local
- npm run build:parcel
+- HTML, SCSS, and vanilla JavaScript (`src/`)
+- [Parcel](https://parceljs.org) for bundling (`builder/` generates the final markup and image assets)
+- Node.js build scripts with `dotenv`, `axios`, and `sharp`
 
-```
+## Licence
 
-6. Upon Successful execution, your built files will be ready in the `./dist` directory. Serve this directory using `live-server` or similar tools to see your card.
-
-For further customization, check out [here](./docs/customizations.md).
-
----
-
-## References
-
-- [Environment Variables](./docs/variables.md)
-- [Attributions](./docs/attributions.md)
-
----
-
-## Support
-
-If you have any queries or need some help in deployment, you may contact me here
-
-- [Telegram](https://t.me/AnshumanMahato)
-- [Email](mailto:rcoder.bytes@gmail.com)
-
-<div align="center">
-Made with 💖 by Anshuman Mahato
-</div>
-
+ISC, following the upstream project. See the original repository for details.
